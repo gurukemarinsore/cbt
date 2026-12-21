@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Rafanan CBT v0.1.23</title>
+  <title>Rafanan CBT v0.1.24</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -395,7 +395,7 @@
       #view-login .landing-copy { align-self: center; text-align: left; }
     }
     @media (orientation: landscape) and (min-width: 1024px) {
-      #view-login .landing-copy { transform: translateY(-2dvh); }
+      #view-login .landing-copy { transform: translateY(-5dvh); }
     }
     @media (orientation: landscape) {
       .landing-copy p { margin-inline: 0; }
@@ -850,12 +850,18 @@
           <span class="text-[11px] font-semibold text-blue-700/90 block">CBT Online</span>
         </div>
       </div>
-      <span class="px-2.5 py-1 rounded-full bg-white/85 border border-sky-200/80 text-[10px] sm:text-[11px] font-bold text-sky-800 tabular-nums shrink-0" data-app-version>v0.1.23</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden lg:inline-flex items-center gap-2 h-7 px-3 rounded-full bg-white/90 border border-sky-200/90 shadow-xs text-[11px] font-bold text-sky-800 leading-none">
+          <span class="w-2 h-2 rounded-full bg-sky-500 shrink-0"></span>
+          <span>Tahun Ajaran 2026</span>
+        </div>
+        <span class="h-7 px-2.5 rounded-full bg-white/85 border border-sky-200/80 text-[10px] sm:text-[11px] font-bold text-sky-800 tabular-nums inline-flex items-center leading-none shrink-0" data-app-version>v0.1.24</span>
+      </div>
     </header>
 
     <main class="landing-main relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-10 flex-1 min-h-0">
         <div class="landing-copy relative z-20 text-center space-y-4 sm:space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-sky-200/90 shadow-xs text-[11px] font-bold text-sky-800">
+          <div class="inline-flex lg:hidden items-center gap-2 h-7 px-3 rounded-full bg-white/90 border border-sky-200/90 shadow-xs text-[11px] font-bold text-sky-800 leading-none">
             <span class="w-2 h-2 rounded-full bg-sky-500"></span>
             <span>Tahun Ajaran 2026</span>
           </div>
@@ -1620,7 +1626,7 @@
 
   <script>
     // ==================== DATA & STATE ====================
-    const APP_VERSION = 'v0.1.23';
+    const APP_VERSION = 'v0.1.24';
     function applyAppVersion() {
       document.title = `Rafanan CBT ${APP_VERSION}`;
       document.querySelectorAll('[data-app-version]').forEach((el) => {
