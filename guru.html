@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Rafanan CBT Guru v0.1.18</title>
+  <title>Rafanan CBT Guru v0.1.19</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -711,9 +711,15 @@
     #modal-math-studio.ms-compact { padding: 5px; }
     .ms-compact #ms-modal-card { max-height: 100%; padding: 10px; gap: 6px; }
     .ms-compact #ms-heading p, .ms-compact #ms-field-label { display: none; }
-    .ms-compact #ms-field-wrap { display: flex; align-items: center; gap: 6px; }
-    .ms-compact #ms-mathfield { margin: 0; min-width: 0; padding: 6px 8px; font-size: 21px; }
-    .ms-compact #ms-nav button { width: 32px; height: 36px; }
+    .ms-compact #ms-field-wrap { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; }
+    .ms-compact #ms-mathfield { order: 1; flex: 1 1 0%; margin: 0; min-width: 0; padding: 6px 8px; font-size: 21px; }
+    .ms-compact #ms-field-head { order: 2; flex: 0 0 auto; }
+    .ms-compact #ms-nav { display: grid; grid-template-columns: repeat(2, 33px); gap: 5px; }
+    .ms-compact #ms-nav button { width: 33px; height: 32px; border-radius: 10px; }
+    .ms-compact #ms-nav-bs { grid-column: 1 / -1; grid-row: 1; width: 100%; }
+    .ms-compact #ms-nav-left { grid-column: 1; grid-row: 2; }
+    .ms-compact #ms-nav-right { grid-column: 2; grid-row: 2; }
+    .ms-compact #ms-fallback-note { order: 3; }
     .ms-compact #ms-tools { min-height: 110px; }
     .ms-compact #ms-actions { padding: 0; }
     .ms-compact #ms-actions button { padding: 8px 10px; }
@@ -787,7 +793,7 @@
           <span class="inline-flex items-center gap-1 mt-0.5 text-[10.5px] font-bold text-blue-700">
             <span>Panel Guru</span>
             <span class="text-slate-300">•</span>
-            <span class="tabular-nums text-slate-500 font-semibold" data-app-version>v0.1.18</span>
+            <span class="tabular-nums text-slate-500 font-semibold" data-app-version>v0.1.19</span>
           </span>
         </div>
       </div>
@@ -837,7 +843,7 @@
           </div>
           <div class="leading-tight min-w-0">
             <span class="text-sm font-extrabold text-ink block truncate">SMPN 3 Jayapura</span>
-            <span class="text-[10.5px] font-bold text-blue-700">Panel Guru • <span data-app-version>v0.1.18</span></span>
+            <span class="text-[10.5px] font-bold text-blue-700">Panel Guru • <span data-app-version>v0.1.19</span></span>
           </div>
         </div>
         <button id="close-drawer-btn" type="button" aria-label="Tutup Menu" class="w-8 h-8 rounded-full bg-slate-100 text-ink flex items-center justify-center tactile">
@@ -986,7 +992,7 @@
         <!-- Sub-view A: Pack List -->
         <div id="bank-pack-view" class="space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div id="bank-seg-group" class="segmented-wrap bg-slate-200/75 p-1 rounded-full w-full sm:w-auto">
+            <div id="bank-seg-group" class="segmented-wrap bg-white/95 border border-slate-200/80 shadow-sm p-1 rounded-full w-full sm:w-auto">
               <div id="bank-seg-ind" class="seg-indicator"></div>
               <button type="button" data-pfilter="all" class="bank-seg-btn seg-btn flex-1 sm:flex-initial px-4 py-1.5 rounded-full text-xs font-semibold text-white whitespace-nowrap">Semua</button>
               <button type="button" data-pfilter="aktif" class="bank-seg-btn seg-btn flex-1 sm:flex-initial px-4 py-1.5 rounded-full text-xs font-semibold text-muted whitespace-nowrap">Aktif</button>
@@ -1354,7 +1360,7 @@
       <!-- ==================== VIEW 4: JADWAL UJIAN ==================== -->
       <section id="view-jadwal" class="hidden space-y-4 fade-pop">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div id="jadwal-seg-group" class="segmented-wrap bg-slate-200/75 p-1 rounded-full w-full sm:w-auto overflow-x-auto no-scrollbar">
+          <div id="jadwal-seg-group" class="segmented-wrap bg-white/95 border border-slate-200/80 shadow-sm p-1 rounded-full w-full sm:w-auto overflow-x-auto no-scrollbar">
             <div id="jadwal-seg-ind" class="seg-indicator"></div>
             <button type="button" data-jfilter="all" class="jadwal-seg-btn seg-btn flex-1 sm:flex-initial px-4 py-1.5 rounded-full text-xs font-semibold text-white whitespace-nowrap">Semua</button>
             <button type="button" data-jfilter="aktif" class="jadwal-seg-btn seg-btn flex-1 sm:flex-initial px-4 py-1.5 rounded-full text-xs font-semibold text-muted whitespace-nowrap">Aktif</button>
@@ -1379,7 +1385,7 @@
       <!-- ==================== VIEW 5: HASIL & KOREKSI ==================== -->
       <section id="view-hasil" class="hidden space-y-4 fade-pop">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div id="hasil-seg-group" class="segmented-wrap bg-slate-200/75 p-1 rounded-full w-full sm:w-auto">
+          <div id="hasil-seg-group" class="segmented-wrap bg-white/95 border border-slate-200/80 shadow-sm p-1 rounded-full w-full sm:w-auto">
             <div id="hasil-seg-ind" class="seg-indicator"></div>
             <button type="button" data-hfilter="rekap" class="hasil-seg-btn seg-btn flex-1 sm:flex-initial px-4 py-1.5 rounded-full text-xs font-semibold text-white whitespace-nowrap">Rekap Nilai</button>
             <button type="button" data-hfilter="uraian" class="hasil-seg-btn seg-btn flex-1 sm:flex-initial px-4 py-1.5 rounded-full text-xs font-semibold text-muted whitespace-nowrap inline-flex items-center justify-center gap-1.5">
@@ -1450,7 +1456,7 @@
       <div class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 leading-snug">
         <span>Panel Guru • SMP Negeri 3 Jayapura</span>
         <span class="hidden sm:inline text-sky-900/40">•</span>
-        <span>Didukung oleh <strong class="font-bold text-sky-950">Rafanan CBT</strong> • <span class="tabular-nums font-semibold text-sky-900" data-app-version>v0.1.18</span></span>
+        <span>Didukung oleh <strong class="font-bold text-sky-950">Rafanan CBT</strong> • <span class="tabular-nums font-semibold text-sky-900" data-app-version>v0.1.19</span></span>
       </div>
     </footer>
   </div>
@@ -1589,7 +1595,6 @@
       <div id="ms-heading" class="flex items-start justify-between gap-3 shrink-0">
         <div>
           <h3 id="ms-title" class="text-base font-bold text-ink">Editor Rumus Visual</h3>
-          <p class="text-[11.5px] sm:text-xs text-muted mt-0.5">Klik kotak pada rumus untuk mengisi angka—tanpa mengetik kode LaTeX.</p>
         </div>
         <button type="button" data-close-modal="modal-math-studio" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200/80 text-ink flex items-center justify-center shrink-0 tactile">
           <i data-lucide="x" class="w-4 h-4"></i>
@@ -1598,7 +1603,7 @@
 
       <!-- MathLive Visual Field (always visible above symbols) -->
       <div id="ms-field-wrap" class="shrink-0 space-y-2">
-        <div class="flex items-center justify-between gap-2">
+        <div id="ms-field-head" class="flex items-center justify-between gap-2">
           <span id="ms-field-label" class="text-[11px] font-bold text-muted uppercase tracking-wide">Pratinjau &amp; Input Rumus</span>
           <span id="ms-laptop-tip" class="hidden lg:inline text-[10.5px] text-muted">Ketik langsung pakai keyboard laptop</span>
           <div id="ms-nav" class="hidden items-center gap-1.5">
@@ -1615,10 +1620,11 @@
 
       <!-- Category Tabs + Quick Templates inside Equation Studio -->
       <div id="ms-tools" class="flex flex-col gap-2 flex-1 min-h-0">
-        <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar shrink-0" id="ms-cat-tabs">
-          <button type="button" data-mcat="cepat" class="math-cat-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-[11.5px] font-bold bg-ink text-white whitespace-nowrap shrink-0 tactile">Cepat</button>
-          <button type="button" data-mcat="simbol" class="math-cat-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-[11.5px] font-bold text-muted hover:text-ink whitespace-nowrap shrink-0 tactile">Simbol Lengkap</button>
-          <button type="button" data-mcat="struktur" class="math-cat-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-[11.5px] font-bold text-muted hover:text-ink whitespace-nowrap shrink-0 tactile"><span class="sm:hidden">Equation</span><span class="hidden sm:inline">Equation Lengkap</span></button>
+        <div class="segmented-wrap self-start max-w-full bg-white/95 border border-slate-200/80 shadow-sm p-1 rounded-full shrink-0 overflow-x-auto no-scrollbar" id="ms-cat-tabs">
+          <div id="ms-seg-ind" class="seg-indicator"></div>
+          <button type="button" data-mcat="cepat" class="math-cat-btn seg-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-[11.5px] font-bold text-white whitespace-nowrap shrink-0 tactile">Cepat</button>
+          <button type="button" data-mcat="simbol" class="math-cat-btn seg-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-[11.5px] font-bold text-muted hover:text-ink whitespace-nowrap shrink-0 tactile">Simbol Lengkap</button>
+          <button type="button" data-mcat="struktur" class="math-cat-btn seg-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-[11.5px] font-bold text-muted hover:text-ink whitespace-nowrap shrink-0 tactile"><span class="sm:hidden">Equation</span><span class="hidden sm:inline">Equation Lengkap</span></button>
         </div>
         <div class="ms-scroll-wrap">
           <div id="ms-keys-row" class="ms-scroll-inner space-y-3"></div>
@@ -1657,7 +1663,7 @@
 
   <script>
     // ==================== CONSTANTS & INITIAL DATA ====================
-    const APP_VERSION = 'v0.1.18';
+    const APP_VERSION = 'v0.1.19';
     const DEFAULT_SCHOOL_LOGO = 'https://i.imgur.com/uJw5HNF.png';
 
     const PYTHAGORAS_SVG = `
@@ -1978,6 +1984,8 @@
       if (j) moveSlider('jadwal-seg-ind', j);
       const h = document.querySelector(`.hasil-seg-btn[data-hfilter="${state.hasilTab}"]`);
       if (h) moveSlider('hasil-seg-ind', h);
+      const m = document.querySelector(`.math-cat-btn[data-mcat="${state.mathCat}"]`);
+      if (m) moveSlider('ms-seg-ind', m);
     }
     window.addEventListener('resize', () => requestAnimationFrame(syncAllSliders));
 
@@ -3091,8 +3099,9 @@
       document.querySelectorAll('.math-cat-btn').forEach((b) => {
         const act = b.dataset.mcat === state.mathCat;
         b.className = act
-          ? 'math-cat-btn px-3.5 py-1.5 rounded-full text-[11.5px] font-bold bg-ink text-white whitespace-nowrap tactile'
-          : 'math-cat-btn px-3.5 py-1.5 rounded-full text-[11.5px] font-bold text-muted hover:text-ink whitespace-nowrap tactile';
+          ? 'math-cat-btn seg-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-[11.5px] font-bold text-white whitespace-nowrap shrink-0 tactile'
+          : 'math-cat-btn seg-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-[11.5px] font-bold text-muted hover:text-ink whitespace-nowrap shrink-0 tactile';
+        if (act) moveSlider('ms-seg-ind', b);
       });
       const row = $('ms-keys-row');
       if (!row) return;
@@ -3165,6 +3174,10 @@
       renderMathToolbar();
       try { window.mathVirtualKeyboard?.hide(); } catch (_) {}
       openModal('modal-math-studio');
+      requestAnimationFrame(() => {
+        const activeMsBtn = document.querySelector(`.math-cat-btn[data-mcat="${state.mathCat}"]`);
+        if (activeMsBtn) moveSlider('ms-seg-ind', activeMsBtn);
+      });
       if (mobileMathInput) trackMathViewport();
 
       mf.value = chipEl ? initialTemplate : '';
