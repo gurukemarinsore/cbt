@@ -12,8 +12,9 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive-fonts.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mathquill@0.10.1-a/build/mathquill.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathquill@0.10.1-a/build/mathquill.min.js"></script>
 
   <!-- Modal: Desktop / Tablet Student Preview (Thin-Bezel Monitor Frame) -->
   <div id="modal-desktop-preview" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 modal-backdrop">
@@ -691,67 +692,34 @@
       from { opacity: 0; transform: translateY(-4px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    /* Keep the formula and controls inside the visible area above the phone keyboard. */
-    #modal-math-studio.ms-touch {
-      top: var(--ms-top, 0px);
-      bottom: auto;
-      height: var(--ms-height, 100dvh);
-    }
-    .ms-touch #ms-modal-card {
-      max-height: min(88dvh, 100%);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-    .ms-touch #ms-nav { display: flex; }
-    .ms-touch #ms-laptop-tip { display: none; }
-    .ms-touch #ms-tools { min-height: 130px; contain: paint; }
-    .ms-touch #ms-keys-row { overscroll-behavior: contain; }
-    .ms-touch #ms-actions { flex-wrap: wrap; }
-    #modal-math-studio.ms-compact { padding: 5px; }
-    .ms-compact #ms-modal-card { max-height: 100%; padding: 10px; gap: 6px; }
-    .ms-compact #ms-heading p, .ms-compact #ms-field-label { display: none; }
-    .ms-compact #ms-field-wrap { display: flex; align-items: center; gap: 6px; }
-    .ms-compact #ms-mathfield { margin: 0; min-width: 0; padding: 6px 8px; font-size: 21px; }
-    .ms-compact #ms-nav button { width: 32px; height: 36px; }
-    .ms-compact #ms-tools { min-height: 110px; }
-    .ms-compact #ms-actions { padding: 0; }
-    .ms-compact #ms-actions button { padding: 8px 10px; }
-    .ms-short #ms-heading { display: none; }
-    @media (min-width: 540px) {
-      .ms-short #ms-modal-card {
-        display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-        grid-template-rows: minmax(70px, 1fr) auto;
-        height: 100%;
-        column-gap: 12px;
-      }
-      .ms-short #ms-tools { grid-area: 1 / 2 / 3 / 3; min-height: 0; }
-      .ms-short #ms-field-wrap { overflow-y: auto; padding: 4px; }
-      .ms-short #ms-actions button { padding: 8px; font-size: 11px; }
-    }
-    math-field.ios-mathfield {
-      display: block;
+    .ios-mq-field.mq-editable-field {
       width: 100%;
-      font-size: 24px;
-      padding: 14px 16px;
+      min-height: 60px;
+      padding: 12px 16px;
       border-radius: 18px;
       background: #FFFFFF;
       border: 1.5px solid rgba(59, 130, 246, 0.35);
       box-shadow: 0 4px 16px -6px rgba(37, 99, 235, 0.16);
+      font-size: 1.4rem;
       color: #0F172A;
       outline: none;
-      --caret-color: #2563EB;
-      --selection-background-color: rgba(59, 130, 246, 0.18);
-      --contains-highlight-background-color: rgba(59, 130, 246, 0.08);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      line-height: 1.5;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    math-field.ios-mathfield:focus-within {
+    .ios-mq-field.mq-editable-field.mq-focused {
       border-color: #2563EB;
       box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
     }
-    math-field::part(menu-toggle),
-    math-field::part(virtual-keyboard-toggle),
-    .ML__keyboard {
-      display: none !important;
+    .ios-mq-field .mq-cursor {
+      border-left: 2px solid #2563EB;
+    }
+    .ios-mq-field .mq-empty {
+      background: #EFF6FF;
+      border: 1px dashed #93C5FD;
+      border-radius: 4px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1585,7 +1553,7 @@
   <!-- Modal: MathLive Visual Equation Studio (Microsoft Word Equation style) -->
   <div id="modal-math-studio" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 modal-backdrop transition-[padding] duration-200">
     <div id="ms-modal-card" class="w-full max-w-3xl glass-panel rounded-[28px] p-4 sm:p-6 flex flex-col gap-3 modal-card max-h-[88dvh] overflow-hidden">
-      <div id="ms-heading" class="flex items-start justify-between gap-3 shrink-0">
+      <div class="flex items-start justify-between gap-3 shrink-0">
         <div>
           <h3 id="ms-title" class="text-base font-bold text-ink">Editor Rumus Visual</h3>
           <p class="text-[11.5px] sm:text-xs text-muted mt-0.5">Klik kotak pada rumus untuk mengisi angka—tanpa mengetik kode LaTeX.</p>
@@ -1595,25 +1563,31 @@
         </button>
       </div>
 
-      <!-- MathLive Visual Field (always visible above symbols) -->
+      <!-- MathQuill Visual Field (uses native HP & desktop keyboard directly!) -->
       <div id="ms-field-wrap" class="shrink-0 space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <span id="ms-field-label" class="text-[11px] font-bold text-muted uppercase tracking-wide">Pratinjau &amp; Input Rumus</span>
-          <span id="ms-laptop-tip" class="hidden lg:inline text-[10.5px] text-muted">Ketik langsung pakai keyboard laptop</span>
-          <div id="ms-nav" class="hidden items-center gap-1.5">
-            <button id="ms-nav-left" type="button" aria-label="Geser kursor kiri" class="w-9 h-10 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-ink text-sm font-bold flex items-center justify-center shrink-0 tactile">←</button>
-            <button id="ms-nav-right" type="button" aria-label="Geser kursor kanan" class="w-9 h-10 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-ink text-sm font-bold flex items-center justify-center shrink-0 tactile">→</button>
-            <button id="ms-nav-bs" type="button" aria-label="Hapus karakter" class="w-9 h-10 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200/80 text-red-600 text-sm font-bold flex items-center justify-center shrink-0 tactile">⌫</button>
+          <span class="text-[11px] font-bold text-muted uppercase tracking-wide">Input Rumus Visual</span>
+          <span id="ms-mode-hint" class="text-[10.5px] text-muted">Ketuk kotak untuk membuka keyboard bawaan</span>
+        </div>
+        <div id="ms-mq-field" class="ios-mq-field"></div>
+        <!-- Mini-Grid Editor for Matrix / Vector / Determinant / SPLDV -->
+        <div id="ms-matrix-panel" class="hidden rounded-2xl bg-sky-50/80 border border-sky-200/80 p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="ms-matrix-title" class="text-xs font-bold text-sky-900">Isi Matriks</span>
+            <button id="ms-matrix-cancel" type="button" class="text-[11px] font-semibold text-slate-600 hover:text-slate-900 px-2 py-0.5 rounded-lg bg-white border border-slate-200 tactile">Kembali ke Rumus</button>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-3">
+            <div id="ms-matrix-grid" class="grid gap-1.5 w-full sm:w-auto"></div>
+            <div class="flex-1 min-w-0 flex items-center justify-center rounded-xl bg-white border border-sky-100 px-3 py-2 min-h-[54px] w-full overflow-x-auto" id="ms-matrix-preview"></div>
           </div>
         </div>
-        <math-field id="ms-mathfield" aria-label="Input rumus" class="ios-mathfield" math-virtual-keyboard-policy="manual"></math-field>
         <p id="ms-fallback-note" class="hidden text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-2">
-          Mode offline: editor visual memerlukan koneksi internet untuk memuat MathLive. Anda tetap bisa mengetik rumus manual.
+          Mode offline: editor visual memerlukan koneksi internet untuk memuat MathQuill. Anda tetap bisa mengetik rumus manual.
         </p>
       </div>
 
       <!-- Category Tabs + Quick Templates inside Equation Studio -->
-      <div id="ms-tools" class="flex flex-col gap-2 flex-1 min-h-0">
+      <div class="flex flex-col gap-2 flex-1 min-h-0">
         <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar shrink-0" id="ms-cat-tabs">
           <button type="button" data-mcat="cepat" class="math-cat-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-[11.5px] font-bold bg-ink text-white whitespace-nowrap shrink-0 tactile">Cepat</button>
           <button type="button" data-mcat="simbol" class="math-cat-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-[11.5px] font-bold text-muted hover:text-ink whitespace-nowrap shrink-0 tactile">Simbol Lengkap</button>
@@ -1624,7 +1598,7 @@
         </div>
       </div>
 
-      <div id="ms-actions" class="flex items-center justify-between gap-2 pt-1 shrink-0">
+      <div class="flex items-center justify-between gap-2 pt-1 shrink-0">
         <button id="ms-delete-btn" type="button" class="hidden px-3.5 py-2.5 rounded-2xl bg-red-50 hover:bg-red-100 border border-red-100 text-red-600 text-xs font-bold tactile">Hapus Rumus</button>
         <div class="flex items-center gap-2 ml-auto">
           <button type="button" data-close-modal="modal-math-studio" class="px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-ink text-xs font-semibold tactile">Batal</button>
@@ -1929,11 +1903,7 @@
     function closeModal(id) {
       const el = $(id);
       if (el.classList.contains('hidden')) return;
-      if (id === 'modal-math-studio') {
-        stopMathViewport();
-        $('ms-mathfield').blur();
-        try { window.mathVirtualKeyboard?.hide(); } catch (_) {}
-      }
+
       el.classList.remove('is-open');
       setTimeout(() => {
         el.classList.add('hidden');
@@ -3085,12 +3055,118 @@
       });
     });
 
+    let mqInstance = null;
+    let msMatrixState = null;
+
+    function ensureMathQuill() {
+      if (mqInstance) return mqInstance;
+      const el = $('ms-mq-field');
+      if (!el || !window.MathQuill) return null;
+      const MQ = window.MathQuill.getInterface(2);
+      mqInstance = MQ.MathField(el, {
+        spaceBehavesLikeTab: false,
+        handlers: {
+          enter: () => {
+            $('ms-insert-btn')?.click();
+          }
+        }
+      });
+      return mqInstance;
+    }
+
+    function detectMatrixTemplate(tpl) {
+      if (!tpl) return null;
+      const m = String(tpl).match(/\\begin\{(pmatrix|bmatrix|vmatrix|cases)\}([\s\S]*?)\\end\{\1\}/);
+      if (!m) return null;
+      const env = m[1];
+      const rawRows = m[2].split('\\\\').map((r) => r.trim()).filter((r) => r.length > 0);
+      const parsed = rawRows.map((r) => r.split('&').map((c) => c.replace(/\\placeholder\{\}/g, '').trim()));
+      const rows = Math.max(1, parsed.length);
+      const cols = env === 'cases' ? 1 : Math.max(1, ...parsed.map((r) => r.length));
+      return { env, rows, cols, values: parsed };
+    }
+
+    function buildMatrixLatex() {
+      if (!msMatrixState) return '';
+      const { env, rows, cols } = msMatrixState;
+      const rowStrs = [];
+      for (let r = 0; r < rows; r++) {
+        const cellVals = [];
+        for (let c = 0; c < cols; c++) {
+          const inp = document.querySelector(`[data-mq-mat="${r}-${c}"]`);
+          const v = inp ? inp.value.trim() : '';
+          cellVals.push(v || '');
+        }
+        rowStrs.push(cellVals.join(' & '));
+      }
+      return `\\begin{${env}}${rowStrs.join(' \\\\ ')}\\end{${env}}`;
+    }
+
+    function updateMatrixPreview() {
+      const pv = $('ms-matrix-preview');
+      if (!pv || !msMatrixState) return;
+      pv.innerHTML = renderMathLatex(buildMatrixLatex(), true);
+    }
+
+    function openMatrixPanel(cfg, label) {
+      msMatrixState = { env: cfg.env, rows: cfg.rows, cols: cfg.cols, label: label || 'Matriks' };
+      $('ms-mq-field')?.classList.add('hidden');
+      $('ms-matrix-panel')?.classList.remove('hidden');
+      const title = $('ms-matrix-title');
+      const grid = $('ms-matrix-grid');
+      if (title) title.textContent = `Isi ${msMatrixState.label}`;
+      if (grid) {
+        grid.style.gridTemplateColumns = cfg.env === 'cases' ? 'minmax(160px, 1fr)' : `repeat(${cfg.cols}, minmax(54px, 68px))`;
+        let html = '';
+        for (let r = 0; r < cfg.rows; r++) {
+          for (let c = 0; c < cfg.cols; c++) {
+            const val = cfg.values?.[r]?.[c] || '';
+            const ph = cfg.env === 'cases' ? `Persamaan ${r + 1}` : `r${r + 1}k${c + 1}`;
+            html += `<input type="text" data-mq-mat="${r}-${c}" value="${esc(val)}" placeholder="${ph}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="h-10 px-2 rounded-xl bg-white border border-sky-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none text-center text-sm font-semibold text-ink" />`;
+          }
+        }
+        grid.innerHTML = html;
+        grid.querySelectorAll('input').forEach((inp) => {
+          inp.addEventListener('input', updateMatrixPreview);
+        });
+        updateMatrixPreview();
+        setTimeout(() => grid.querySelector('input')?.focus(), 60);
+      }
+    }
+
+    function closeMatrixPanel() {
+      msMatrixState = null;
+      $('ms-matrix-panel')?.classList.add('hidden');
+      $('ms-mq-field')?.classList.remove('hidden');
+    }
+
+    function insertTemplateIntoMathQuill(tpl, label) {
+      const mat = detectMatrixTemplate(tpl);
+      if (mat) {
+        openMatrixPanel(mat, label);
+        return;
+      }
+      if (msMatrixState) closeMatrixPanel();
+      const mq = ensureMathQuill();
+      if (!mq) return;
+      const clean = String(tpl || '').replace(/\\placeholder\{\}/g, '{}');
+      const isPairBracket = /^\\left(\(|\[|\\\{|\|)\\right(\)|\]|\\\}|\|)$/.test(clean.replace(/\s+/g, ''));
+      mq.write(clean);
+      if (isPairBracket) {
+        mq.keystroke('Left');
+      } else if (clean.includes('{}')) {
+        const emptyCount = (clean.match(/\{\}/g) || []).length;
+        for (let i = 0; i < Math.min(emptyCount, 2); i++) mq.keystroke('Left');
+      }
+      mq.focus();
+    }
+
     function renderMathToolbar() {
       document.querySelectorAll('.math-cat-btn').forEach((b) => {
         const act = b.dataset.mcat === state.mathCat;
         b.className = act
-          ? 'math-cat-btn px-3.5 py-1.5 rounded-full text-[11.5px] font-bold bg-ink text-white whitespace-nowrap tactile'
-          : 'math-cat-btn px-3.5 py-1.5 rounded-full text-[11.5px] font-bold text-muted hover:text-ink whitespace-nowrap tactile';
+          ? 'math-cat-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-[11.5px] font-bold bg-ink text-white whitespace-nowrap shrink-0 tactile'
+          : 'math-cat-btn px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-[11.5px] font-bold text-muted hover:text-ink whitespace-nowrap shrink-0 tactile';
       });
       const row = $('ms-keys-row');
       if (!row) return;
@@ -3111,11 +3187,7 @@
           const grp = groups[Number(btn.dataset.mgIdx)];
           const item = grp?.items?.[Number(btn.dataset.mkIdx)];
           if (!item) return;
-          const mf = $('ms-mathfield');
-          try {
-            focusMathField();
-            mf.executeCommand(['insert', item.tpl]);
-          } catch (_) {}
+          insertTemplateIntoMathQuill(item.tpl, item.label);
         });
       });
     }
@@ -3155,28 +3227,23 @@
       $('ms-insert-label').textContent = chipEl ? 'Perbarui Rumus' : 'Sisipkan Rumus';
       $('ms-delete-btn').classList.toggle('hidden', !chipEl);
 
-      const mf = $('ms-mathfield');
       const fallbackNote = $('ms-fallback-note');
-      const hasMathLive = Boolean(window.customElements && customElements.get('math-field'));
-      fallbackNote.classList.toggle('hidden', hasMathLive);
+      fallbackNote.classList.toggle('hidden', Boolean(window.MathQuill));
 
+      closeMatrixPanel();
       renderMathToolbar();
-      try { window.mathVirtualKeyboard?.hide(); } catch (_) {}
       openModal('modal-math-studio');
-      if (mobileMathSink) trackMathViewport();
-
-      mf.value = chipEl ? initialTemplate : '';
-      if (!hasMathLive) {
-        mf.textContent = mf.value;
-        mf.contentEditable = 'true';
-        mf.oninput = () => { mf.value = mf.textContent; };
-      } else if (initialTemplate && !chipEl) {
-        mf.executeCommand(['insert', initialTemplate]);
-      }
-      // Keep focus in the same user gesture on mobile, including Safari.
-      if (mobileMathSink || !hasMathLive) focusMathField();
-      else setTimeout(() => {
-        if ($('modal-math-studio').classList.contains('is-open')) mf.focus();
+      setTimeout(() => {
+        const mat = initialTemplate ? detectMatrixTemplate(initialTemplate) : null;
+        if (mat) {
+          openMatrixPanel(mat, mat.env === 'cases' ? 'SPLDV' : 'Matriks');
+          return;
+        }
+        const mq = ensureMathQuill();
+        if (mq) {
+          mq.latex(initialTemplate ? String(initialTemplate).replace(/\\placeholder\{\}/g, '{}') : '');
+          mq.focus();
+        }
       }, 90);
     }
 
@@ -3192,80 +3259,7 @@
       });
     });
 
-    // MathLive 0.111.4 sets inputmode=none on its actual editable element.
-    // Use that element directly so MathLive owns the selection, undo and IME.
-    let mobileMathSink = null;
-
-    function focusMathField() {
-      if (mobileMathSink) mobileMathSink.focus({ preventScroll: true });
-      else $('ms-mathfield').focus();
-    }
-
-    function initMobileMath() {
-      if (!navigator.maxTouchPoints && !matchMedia('(any-pointer: coarse)').matches) return;
-      const mf = $('ms-mathfield');
-      const sink = mf.shadowRoot?.querySelector('[part~="keyboard-sink"]');
-      if (!sink) return;
-      mobileMathSink = sink;
-      sink.inputMode = 'text';
-      sink.enterKeyHint = 'done';
-      $('modal-math-studio').classList.add('ms-touch');
-      mf.addEventListener('touchend', focusMathField, { passive: true, capture: true });
-
-      // Some software keyboards send deletion only through beforeinput.
-      sink.addEventListener('beforeinput', (e) => {
-        if (e.isComposing || !e.cancelable) return;
-        if (e.inputType === 'deleteContentBackward' || e.inputType === 'deleteContentForward') {
-          e.preventDefault();
-          mf.executeCommand(e.inputType === 'deleteContentBackward' ? 'deleteBackward' : 'deleteForward');
-        } else if (e.inputType === 'insertParagraph' || e.inputType === 'insertLineBreak') {
-          e.preventDefault();
-          sink.blur();
-        } else if (e.inputType === 'insertText' && e.data && /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20e3]/u.test(e.data)) {
-          e.preventDefault();
-        }
-      }, true);
-    }
-
-    function sizeMathViewport() {
-      const modal = $('modal-math-studio');
-      const viewport = window.visualViewport;
-      const height = viewport?.height ?? window.innerHeight;
-      modal.style.setProperty('--ms-height', height + 'px');
-      modal.style.setProperty('--ms-top', (viewport?.offsetTop ?? 0) + 'px');
-      modal.classList.toggle('ms-compact', height < 490);
-      modal.classList.toggle('ms-short', height < 310);
-    }
-
-    function trackMathViewport() {
-      sizeMathViewport();
-      $('ms-modal-card').scrollTop = 0;
-      window.visualViewport?.addEventListener('resize', sizeMathViewport);
-      window.visualViewport?.addEventListener('scroll', sizeMathViewport);
-      window.addEventListener('resize', sizeMathViewport);
-    }
-
-    function stopMathViewport() {
-      window.visualViewport?.removeEventListener('resize', sizeMathViewport);
-      window.visualViewport?.removeEventListener('scroll', sizeMathViewport);
-      window.removeEventListener('resize', sizeMathViewport);
-    }
-
-    [
-      ['ms-nav-left', 'moveToPreviousChar'],
-      ['ms-nav-right', 'moveToNextChar'],
-      ['ms-nav-bs', 'deleteBackward']
-    ].forEach(([btnId, cmd]) => {
-      const btn = $(btnId);
-      if (!btn) return;
-      btn.addEventListener('mousedown', (e) => e.preventDefault());
-      btn.addEventListener('click', () => {
-        const mf = $('ms-mathfield');
-        if (!mf) return;
-        focusMathField();
-        mf.executeCommand(cmd);
-      });
-    });
+    $('ms-matrix-cancel')?.addEventListener('click', () => { closeMatrixPanel(); ensureMathQuill()?.focus(); });
 
     $('ms-delete-btn').addEventListener('click', () => {
       if (editingEqChip && editingEqChip.parentNode) {
@@ -3278,8 +3272,8 @@
     });
 
     $('ms-insert-btn').addEventListener('click', () => {
-      const mf = $('ms-mathfield');
-      const latex = (mf.value || '').trim();
+      const mq = ensureMathQuill();
+      const latex = (msMatrixState ? buildMatrixLatex() : (mq ? mq.latex() : '')).trim();
       if (!latex) {
         closeModal('modal-math-studio');
         return;
@@ -3325,13 +3319,7 @@
       closeModal('modal-math-studio');
     });
 
-    // Support pressing Enter inside MathLive to insert cleanly
-    $('ms-mathfield').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-        e.preventDefault();
-        $('ms-insert-btn').click();
-      }
-    });
+
 
     document.querySelectorAll('.math-cat-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -4882,7 +4870,6 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       initBackgroundAndLogo();
-      initMobileMath();
       navigate('beranda');
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(syncAllSliders);
